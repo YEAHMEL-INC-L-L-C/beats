@@ -21,9 +21,9 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function hue(str) { // stable color per title, anywhere on the spectrum
+  function hue(str) { // stable color per title, inside the Vice City range: violet > pink > red > sunset
     var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
-    return h;
+    return (265 + (h % 125)) % 360;
   }
   function fmt(t) {
     if (!isFinite(t)) return "0:00";
@@ -73,7 +73,7 @@
 
       var art = el("div", "beat-art");
       var h = hue(b.title);
-      art.style.background = "linear-gradient(135deg, hsl(" + h + " 95% 60%), hsl(" + ((h + 50) % 360) + " 90% 42%))";
+      art.style.background = "radial-gradient(circle at 30% 25%, hsl(" + h + " 100% 64%), transparent 60%), linear-gradient(135deg, hsl(" + h + " 95% 52%), hsl(" + ((h + 320) % 360) + " 80% 22%))";
       art.setAttribute("aria-hidden", "true");
 
       var play = el("button", "beat-play");

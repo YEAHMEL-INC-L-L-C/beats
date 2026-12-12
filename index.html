@@ -8,14 +8,16 @@
   <meta property="og:title" content="Seeing Sounds by YeahMel">
   <meta property="og:description" content="Beats, the CHEATCODES sound kit, custom production and vocal mixing.">
   <meta property="og:type" content="website">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Familjen+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Serif+Display:ital@1&family=Rubik+Wet+Paint&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js"></script>
   <script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="home">
+  <div class="spot" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="index.html"><img src="assets/img/ss-mark.png" alt="" width="36" height="36">Seeing Sounds</a>
@@ -33,8 +35,8 @@
     <!-- 1. Seeing Sounds stays the lead brand; YeahMel signs it. The bars are drawn by site.js. -->
     <section class="home-hero">
       <div class="wrap">
-        <h1>Seeing Sounds</h1>
-        <p class="signature"><span>by</span><span class="ym">YeahMel</span></p>
+        <h1 class="neon">Seeing Sounds</h1>
+        <p class="signature"><span class="serif">by</span><span class="ym">YeahMel</span></p>
         <div class="hero-copy">
           <p class="lede">Sound you can see. Beats, drum kits and custom production from an FL Studio producer who builds every sound from scratch.</p>
           <div class="cta-row">
@@ -43,28 +45,35 @@
           </div>
         </div>
       </div>
-      <div class="eq" aria-hidden="true"></div>
+      <div class="horizon" aria-hidden="true">
+        <div class="sun-glow"></div>
+        <div class="sun"></div>
+        <div class="eq"></div>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
     </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>808s</span><span>Snares</span><span>Hi-hats</span><span>Toms</span><span>EFX</span><span>Loops</span><span>Samples</span><span>Custom beats</span><span>Vocal mixing</span><span>Made in FL Studio</span><span>808s</span><span>Snares</span><span>Hi-hats</span><span>Toms</span><span>EFX</span><span>Loops</span><span>Samples</span><span>Custom beats</span><span>Vocal mixing</span><span>Made in FL Studio</span></div></div>
 
     <!-- 2. Three doors: every visitor picks what they came for -->
     <section>
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2>What do you need?</h2>
           <p>Pick a door. Everything is made in-house by YeahMel.</p>
         </div>
-        <div class="doors">
-          <a class="door" href="store.html" style="--c:var(--blue)">
+        <div class="doors reveal">
+          <a class="door" href="store.html" style="--c:var(--red)">
             <span class="door-title">A beat for my next song</span>
             <span class="door-text">Browse the catalog, preview, and lease instantly. MP3, WAV, trackouts or exclusive.</span>
             <span class="door-go">Open the beat store</span>
           </a>
-          <a class="door" href="cheatcodes.html" style="--c:var(--green)">
+          <a class="door" href="cheatcodes.html" style="--c:var(--violet)">
             <span class="door-title">Sounds for my own beats</span>
             <span class="door-text">CHEATCODES: 808s, snares, hi-hats, toms, EFX, loops and samples, ready for FL Studio or any DAW.</span>
             <span class="door-go">See what's inside</span>
           </a>
-          <a class="door" href="#work" style="--c:var(--pink)">
+          <a class="door" href="#work" style="--c:var(--hot)">
             <span class="door-title">Something made for me</span>
             <span class="door-text">Custom beats built around your voice, plus vocal mixing so the record actually sounds finished.</span>
             <span class="door-go">Work with me</span>
@@ -74,15 +83,15 @@
     </section>
 
     <!-- 3. Featured product -->
-    <section class="alt smoke" style="--accent:var(--green)">
-      <div class="wrap feature">
+    <section class="alt smoke">
+      <div class="wrap feature reveal">
         <div class="feature-media">
           <!-- Swap in your trailer: <video src="assets/video/cheatcodes-916.mp4" autoplay muted loop playsinline></video> -->
           <div class="wordmark">CHEATCODES<small>The sound kit by YeahMel</small></div>
         </div>
         <div>
           <p class="eyebrow">New sound kit</p>
-          <h2 class="cc-title" style="font-size:clamp(2.2rem,5vw,3.6rem)">CHEATCODES</h2>
+          <h2 class="cc-title">CHEATCODES</h2>
           <p class="lede" style="margin-bottom:1.25rem">The sounds behind the beats. Every 808, snare and loop designed by YeahMel.</p>
           <ul class="checklist">
             <li>808s tuned and labeled by key</li>
@@ -100,7 +109,7 @@
     <!-- 4. Work with me: the new path that turns visitors into clients -->
     <section id="work" class="band-pink">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2>Let's make your record hit</h2>
           <p>Tell me what you're working on. I reply personally, usually within a day.</p>
         </div>
@@ -131,8 +140,8 @@
     <!-- 5. How it works -->
     <section class="alt">
       <div class="wrap">
-        <div class="section-head"><h2>How it works</h2></div>
-        <ol class="steps">
+        <div class="section-head reveal"><h2>How it works</h2></div>
+        <ol class="steps reveal">
           <li><strong>Send the vision.</strong> A reference track, your tempo, the vibe. A voice memo works.</li>
           <li><strong>I build it.</strong> You get a first version fast, then we tweak until it's right.</li>
           <li><strong>You drop it.</strong> Final files, stems and clear license terms in writing.</li>
@@ -143,7 +152,7 @@
     <!-- 6. Email capture: give first -->
     <section>
       <div class="wrap">
-        <div class="capture">
+        <div class="capture reveal">
           <div>
             <h2>Free CHEATCODES sampler</h2>
             <p>A handful of sounds from the kit, free. You'll also hear from me when something big drops. No spam, unsubscribe any time.</p>
@@ -163,6 +172,7 @@
         <a href="licenses.html">Licenses</a>
         <a data-href="instagram" data-hide-if-empty rel="noopener">Instagram</a>
         <a data-href="youtube" data-hide-if-empty rel="noopener">YouTube</a>
+        <a href="https://yeahmel.com" rel="noopener">yeahmel.com</a>
         <a data-email="Hello from yeahmel.com">Contact</a>
       </nav>
     </div>

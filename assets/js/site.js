@@ -108,10 +108,10 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    /* Home hero: spectrum bars ("sound you can see"), coloured red > pink > violet > blue > green > yellow */
+    /* Home hero: an equalizer skyline in front of the sunset, red > pink > violet like the Seeing Sounds app */
     var eq = document.querySelector(".eq");
     if (eq && !eq.children.length) {
-      var stops = [[255, 43, 43], [255, 46, 139], [155, 92, 255], [47, 198, 255], [46, 232, 143], [255, 212, 59]];
+      var stops = [[252, 1, 17], [251, 4, 110], [255, 45, 149], [192, 77, 255], [155, 92, 255], [255, 45, 149]];
       var n = window.innerWidth < 640 ? 28 : 56;
       for (var i = 0; i < n; i++) {
         var t = i / (n - 1) * (stops.length - 1), k = Math.min(Math.floor(t), stops.length - 2), f = t - k;
@@ -125,6 +125,30 @@
         eq.appendChild(bar);
       }
     }
+
+    /* Pink spotlight that follows the pointer, and the light inside cards */
+    var spot = document.querySelector(".spot");
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (spot && !calm) window.addEventListener("pointermove", function (e) {
+      spot.style.setProperty("--x", e.clientX + "px");
+      spot.style.setProperty("--y", e.clientY + "px");
+    }, { passive: true });
+    document.addEventListener("pointermove", function (e) {
+      var c = e.target.closest && e.target.closest(".card");
+      if (!c) return;
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+
+    /* Things arrive as they scroll into view */
+    var rev = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !calm) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      rev.forEach(function (el) { io.observe(el); });
+    } else rev.forEach(function (el) { el.classList.add("in"); });
 
     var y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
