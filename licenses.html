@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Licenses | Seeing Sounds by YeahMel</title>
+  <meta name="description" content="License terms for YeahMel beats and the CHEATCODES sound kit.">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Serif+Display:ital@1&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..900&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/config.js"></script>
+  <script src="data/beats.js"></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="licenses">
+  <div class="spot" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="assets/img/ss-mark.png" alt="" width="36" height="36">Seeing Sounds</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main">
+        <a href="store.html">Beat store</a>
+        <a href="cheatcodes.html">CHEATCODES</a>
+        <a href="index.html#work">Services</a>
+        <a class="btn primary small" href="index.html#work">Work with me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap" style="max-width:900px">
+        <div class="section-head">
+          <h1 style="font-family:var(--display);font-size:clamp(2rem,6vw,3.4rem)">Clear terms, in writing</h1>
+          <p>Summary below. The full license PDF comes with every purchase and is the version that counts.</p>
+        </div>
+
+        <h2>Beat leases</h2>
+        <div class="table-scroll">
+          <table id="license-table">
+            <thead><tr><th>License</th><th>Price</th><th>What you get</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">All leases are non-exclusive: other artists can lease the same beat until it's sold exclusively. Credit "prod. YeahMel" on every release. Leases don't include the right to register the beat alone with Content ID or to resell the beat.</p>
+
+        <h2 style="margin-top:2.5rem">CHEATCODES sound kit</h2>
+        <ul class="checklist">
+          <li>Royalty-free inside your own music: songs, beats you sell, releases, streams, sync.</li>
+          <li>No resale or sharing of the sounds themselves, alone or inside another kit or sample pack.</li>
+          <li>One license per person. Don't upload the raw files anywhere public.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="ym">YeahMel</span> © <span id="year"></span> Seeing Sounds</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="store.html">Beat store</a>
+        <a href="cheatcodes.html">CHEATCODES</a>
+        <a href="https://yeahmel.com" rel="noopener">yeahmel.com</a>
+        <a data-email="License question">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var tb = document.querySelector("#license-table tbody");
+      (window.LICENSES || []).forEach(function (l) {
+        var tr = document.createElement("tr");
+        [l.name, l.price != null ? "$" + l.price : "Make an offer", l.includes.join(" · ")].forEach(function (v) {
+          var td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+    })();
+  </script>
+</body>
+</html>
