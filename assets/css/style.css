@@ -1,7 +1,8 @@
 /* Seeing Sounds / YeahMel beat store.
    Built on yeahmel.com's own design system (foundation/yeahmel/src/styles/global.css):
    red #fc0111 + pink #fb046e light, Archivo wide for the voice, DM Serif Display italic for
-   elegant moments, Rubik Wet Paint for the drip. The ground is the Seeing Sounds app's
+   elegant moments, and the YeahMel wordmark in Bodoni Moda italic (picked from Adobe Fonts,
+   served by Google Fonts) with a polished chrome finish. The ground is the Seeing Sounds app's
    Vice City night: midnight purple, hot pink neon, violet, and a sunset on the horizon.
    Motion everywhere, calm when the viewer asks for reduced motion. No build step. */
 :root {
@@ -32,7 +33,7 @@
   --max: 1200px;
   --sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
   --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
-  --drip: "Rubik Wet Paint", "Archivo", Impact, sans-serif;
+  --mark: "Bodoni Moda", "Bodoni 72", Didot, "DM Serif Display", Georgia, serif;
   --display: var(--sans);
 }
 
@@ -81,8 +82,12 @@ h3 { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.01em; }
 .hot { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { font-size: clamp(1.08rem, 1.7vw, 1.32rem); line-height: 1.5; color: var(--muted); max-width: 36em; margin: 0 0 2rem; }
 .note { color: var(--faint); font-size: .94rem; }
-/* The YeahMel drip wordmark, lit like a neon sign */
-.ym { font-family: var(--drip); font-weight: 400; letter-spacing: 0; color: #fff; text-shadow: 0 0 6px rgba(255, 45, 149, .9), 0 0 22px rgba(255, 45, 149, .65), 0 0 48px rgba(252, 1, 17, .45); }
+/* The YeahMel wordmark: Bodoni Moda italic, hairline serifs, polished chrome that turns
+   hot pink at the horizon line. Optical sizing keeps the hairlines sturdy when it's small. */
+.ym { display: inline-block; padding: 0 .08em .04em; font-family: var(--mark); font-style: italic; font-weight: 700; font-optical-sizing: auto; font-stretch: 100%; letter-spacing: -.015em; line-height: 1.05;
+  background: linear-gradient(180deg, #ffffff 0%, #fff0f7 42%, #ffc2df 49%, #ff2d95 52.5%, #fc0111 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 .5px rgba(255, 255, 255, .6)) drop-shadow(0 .06em .2em rgba(252, 1, 17, .5)); }
 
 /* ---------- header ---------- */
 .site-header { position: sticky; top: 0; z-index: 20; background: rgba(10, 4, 24, 0.6); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-bottom: 1px solid var(--line); }
@@ -122,29 +127,33 @@ h3 { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.01em; }
 .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; }
 
-/* ---------- home hero: the name, the drip signature, and a Vice City sunset made of sound ---------- */
+/* ---------- home hero: the name, the chrome signature, and a Vice City sunset made of sound ---------- */
 .home-hero { position: relative; overflow: hidden; padding: clamp(2.75rem, 7vw, 5.5rem) 0 0; }
-.home-hero h1 { font-size: clamp(3rem, 8.6vw, 7.4rem); line-height: .9; letter-spacing: -.035em; margin: 0; padding-bottom: .06em; }
-.signature { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; margin: .35rem 0 1.6rem; }
-.signature .serif { color: var(--muted); font-size: clamp(1.4rem, 2.6vw, 2rem); }
+/* Gradient text is painted only inside the box, so the box reaches below the g's tail; the negative margin keeps the spacing. */
+.home-hero h1 { font-size: clamp(2.8rem, 8vw, 6.9rem); line-height: .95; letter-spacing: -.035em; margin: 0 0 -.12em; padding-bottom: .2em; }
+.signature { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .4rem; margin: .35rem 0 1.6rem; }
+.signature .serif { font-family: var(--mark); font-weight: 400; font-optical-sizing: auto; color: var(--muted); font-size: clamp(1.4rem, 2.6vw, 2rem); }
 .signature .ym { font-size: clamp(2.6rem, 6.5vw, 4.8rem); line-height: 1; }
 .hero-copy { display: grid; gap: 1.25rem 3rem; grid-template-columns: minmax(0, 34rem) auto; align-items: end; justify-content: space-between; }
 @media (max-width: 880px) { .hero-copy { grid-template-columns: minmax(0, 1fr); } }
 .hero-copy .lede { margin: 0; }
-.horizon { position: relative; overflow: hidden; margin-top: clamp(1.5rem, 4vw, 3rem); height: clamp(190px, 36vh, 380px); }
-.sun { position: absolute; left: 50%; bottom: 0; width: min(78vw, 560px); aspect-ratio: 1; transform: translate(-50%, 50%); border-radius: 50%;
-  background: linear-gradient(180deg, #ffd2a6 0%, var(--sunset) 22%, var(--hot) 55%, var(--violet) 100%);
-  -webkit-mask: linear-gradient(#000 0 50%, transparent 50% 54%, #000 54% 61%, transparent 61% 66%, #000 66% 72%, transparent 72% 78%, #000 78% 83%, transparent 83% 90%, #000 90%);
-          mask: linear-gradient(#000 0 50%, transparent 50% 54%, #000 54% 61%, transparent 61% 66%, #000 66% 72%, transparent 72% 78%, #000 78% 83%, transparent 83% 90%, #000 90%); }
-.sun-glow { position: absolute; left: 50%; bottom: 0; width: min(120vw, 900px); aspect-ratio: 2; transform: translate(-50%, 35%); border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 45, 149, .5), rgba(155, 92, 255, .22) 55%, transparent); pointer-events: none; }
+/* The horizon: one clean haze rising to the floor line, a striped sun that always fits,
+   and equalizer bars that glow over it (screen blend) instead of sitting on top like blocks. */
+.horizon { --hz: clamp(190px, 36vh, 380px); position: relative; overflow: hidden; margin-top: clamp(1.5rem, 4vw, 3rem); height: var(--hz);
+  background: linear-gradient(180deg, transparent 0%, rgba(155, 92, 255, .08) 38%, rgba(255, 45, 149, .18) 76%, rgba(252, 1, 17, .26) 100%); }
+.sun { position: absolute; left: 50%; bottom: 0; width: min(76vw, 540px, calc(2 * var(--hz) - 44px)); aspect-ratio: 1; transform: translate(-50%, 50%); border-radius: 50%;
+  background: linear-gradient(180deg, #ffe2bd 0%, var(--sunset) 17%, #ff6a6a 31%, var(--hot) 42%, #c24dff 50%);
+  -webkit-mask: linear-gradient(#000 0 27%, transparent 27% 28.4%, #000 28.4% 32%, transparent 32% 34%, #000 34% 37.4%, transparent 37.4% 40%, #000 40% 43%, transparent 43% 46.2%, #000 46.2%);
+          mask: linear-gradient(#000 0 27%, transparent 27% 28.4%, #000 28.4% 32%, transparent 32% 34%, #000 34% 37.4%, transparent 37.4% 40%, #000 40% 43%, transparent 43% 46.2%, #000 46.2%); }
+.sun-glow { position: absolute; left: 50%; bottom: 0; width: min(130vw, 1000px); aspect-ratio: 2.2; transform: translate(-50%, 50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 106, 106, .42), rgba(255, 45, 149, .24) 45%, rgba(155, 92, 255, .1) 72%, transparent); pointer-events: none; }
 .eq { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: clamp(2px, .45vw, 6px); padding-inline: max(5vw, 18px); }
-.eq span { flex: 1; height: var(--h, 50%); border-radius: 3px 3px 0 0; transform-origin: bottom;
-  background: linear-gradient(to top, rgba(10, 4, 24, .96) 0%, color-mix(in srgb, var(--c, var(--hot)) 35%, #12062e) 45%, var(--c, var(--hot)) 100%);
-  border-top: 2px solid color-mix(in srgb, var(--c, var(--hot)) 55%, #fff);
+.eq span { flex: 1; height: var(--h, 50%); border-radius: 3px 3px 0 0; transform-origin: bottom; mix-blend-mode: screen;
+  background: linear-gradient(to top, color-mix(in srgb, var(--c, var(--hot)) 6%, transparent) 0%, color-mix(in srgb, var(--c, var(--hot)) 42%, transparent) 50%, color-mix(in srgb, var(--c, var(--hot)) 88%, transparent) 100%);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--c, var(--hot)) 50%, #fff), 0 -6px 16px -8px var(--c, var(--hot));
   animation: eq var(--d, 1s) ease-in-out var(--dl, 0s) infinite alternate; }
 @keyframes eq { from { transform: scaleY(.32); } to { transform: scaleY(1); } }
-.floor { position: relative; height: clamp(70px, 11vh, 120px); overflow: hidden; border-top: 2px solid var(--hot); box-shadow: 0 -1px 18px rgba(255, 45, 149, .8); perspective: 220px; }
+.floor { position: relative; height: clamp(70px, 11vh, 120px); overflow: hidden; border-top: 1px solid #ff6fb2; box-shadow: 0 -1px 22px rgba(255, 45, 149, .75), 0 -1px 4px rgba(255, 220, 240, .5); perspective: 220px; }
 .floor::before { content: ""; position: absolute; left: -50%; right: -50%; top: 0; height: 300%; transform-origin: top; transform: rotateX(62deg);
   background: repeating-linear-gradient(90deg, rgba(255, 45, 149, .55) 0 1px, transparent 1px 64px), repeating-linear-gradient(0deg, rgba(155, 92, 255, .5) 0 1px, transparent 1px 26px);
   animation: drive 1.6s linear infinite; }
