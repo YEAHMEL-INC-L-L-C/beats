@@ -24,6 +24,6 @@ window.SITE = {
   tiktok: "",
 
   // Tracking IDs (optional). Leave blank to switch tracking off entirely.
-  metaPixelId: "",   // Meta Events Manager > Data sources > your Pixel ID (numbers only)
+  metaPixelId: "357292962807400",   // Meta Events Manager > Data sources > your Pixel ID (numbers only)
   ga4Id: ""          // Google Analytics 4 Measurement ID, looks like G-XXXXXXXXXX
 };
