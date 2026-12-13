@@ -38,15 +38,15 @@ window.LICENSES = [
 
 window.BEATS = [
   // Live on Payhip (2026-12-12). One Payhip product per beat; MP3 and WAV are variants on the same page.
-  { id: "belikethat", title: "BELIKETHAT", bpm: 117, key: "B minor", tags: [], preview: "", buy: { mp3: "https://payhip.com/b/wpI0E", wav: "https://payhip.com/b/wpI0E", trackout: "" } },
-  { id: "cashbuddy", title: "CASHBUDDY", bpm: 170, key: "F# minor", tags: ["trap"], preview: "", buy: { mp3: "https://payhip.com/b/RXIkZ", wav: "https://payhip.com/b/RXIkZ", trackout: "" } },
-  { id: "ereoigo", title: "EREOIGO", bpm: 160, key: "C# minor", tags: ["dark", "trap"], preview: "", buy: { mp3: "https://payhip.com/b/Ij9fF", wav: "https://payhip.com/b/Ij9fF", trackout: "" } },
-  { id: "latenights", title: "LATENIGHTS", bpm: 172, key: "F minor", tags: [], preview: "", buy: { mp3: "https://payhip.com/b/kxf4o", wav: "https://payhip.com/b/kxf4o", trackout: "" } },
-  { id: "letsgo", title: "LETSGO", bpm: 172, key: "E minor", tags: ["hard"], preview: "", buy: { mp3: "https://payhip.com/b/ihaJl", wav: "https://payhip.com/b/ihaJl", trackout: "" } },
-  { id: "oldways", title: "OLDWAYS", bpm: 162, key: "G minor", tags: [], preview: "", buy: { mp3: "https://payhip.com/b/Oke8v", wav: "https://payhip.com/b/Oke8v", trackout: "" } },
-  { id: "send-help", title: "SEND HELP", bpm: 135, key: "A minor", tags: ["trap"], preview: "", buy: { mp3: "https://payhip.com/b/rW8yq", wav: "https://payhip.com/b/rW8yq", trackout: "" } },
-  { id: "symetric", title: "SYMETRIC", bpm: 140, key: "A minor", tags: ["experimental"], preview: "", buy: { mp3: "https://payhip.com/b/xDtJ7", wav: "https://payhip.com/b/xDtJ7", trackout: "" } },
-  { id: "wellshit", title: "WELLSH*T", bpm: 140, key: "E major", tags: ["hard"], preview: "", buy: { mp3: "https://payhip.com/b/l6HO0", wav: "https://payhip.com/b/l6HO0", trackout: "" } },
+  { id: "belikethat", title: "BELIKETHAT", bpm: 117, key: "B minor", tags: [], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/wpI0E", wav: "https://shop.yeahmel.com/b/wpI0E", trackout: "" } },
+  { id: "cashbuddy", title: "CASHBUDDY", bpm: 170, key: "F# minor", tags: ["trap"], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/RXIkZ", wav: "https://shop.yeahmel.com/b/RXIkZ", trackout: "" } },
+  { id: "ereoigo", title: "EREOIGO", bpm: 160, key: "C# minor", tags: ["dark", "trap"], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/Ij9fF", wav: "https://shop.yeahmel.com/b/Ij9fF", trackout: "" } },
+  { id: "latenights", title: "LATENIGHTS", bpm: 172, key: "F minor", tags: [], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/kxf4o", wav: "https://shop.yeahmel.com/b/kxf4o", trackout: "" } },
+  { id: "letsgo", title: "LETSGO", bpm: 172, key: "E minor", tags: ["hard"], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/ihaJl", wav: "https://shop.yeahmel.com/b/ihaJl", trackout: "" } },
+  { id: "oldways", title: "OLDWAYS", bpm: 162, key: "G minor", tags: [], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/Oke8v", wav: "https://shop.yeahmel.com/b/Oke8v", trackout: "" } },
+  { id: "send-help", title: "SEND HELP", bpm: 135, key: "A minor", tags: ["trap"], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/rW8yq", wav: "https://shop.yeahmel.com/b/rW8yq", trackout: "" } },
+  { id: "symetric", title: "SYMETRIC", bpm: 140, key: "A minor", tags: ["experimental"], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/xDtJ7", wav: "https://shop.yeahmel.com/b/xDtJ7", trackout: "" } },
+  { id: "wellshit", title: "WELLSH*T", bpm: 140, key: "E major", tags: ["hard"], preview: "", buy: { mp3: "https://shop.yeahmel.com/b/l6HO0", wav: "https://shop.yeahmel.com/b/l6HO0", trackout: "" } },
   // Not on Payhip yet (no buy links: shows "Ask about this license")
   { id: "dashboard",       title: "DASHBOARD",          bpm: 140,  key: null,       tags: ["hard"],                preview: "", buy: { mp3: "", wav: "", trackout: "" } },
   { id: "been-knew",       title: "BEEN KNEW",          bpm: null, key: null,       tags: ["melodic"],             preview: "", buy: { mp3: "", wav: "", trackout: "" } },
