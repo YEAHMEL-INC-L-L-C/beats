@@ -25,4 +25,11 @@ Then open http://localhost:8000.
 2. DNS for yeahmel.com: add one `CNAME` record, name `beats`, value `yeahmel-inc-l-l-c.github.io`. Change nothing else (the MX records carry your email).
 3. Tick **Enforce HTTPS** in Pages settings once it's offered.
 
+## Add a beat preview
+1. Make a 30-60 s **tagged** MP3 (your producer tag on it, 128 kbps is plenty) and name it after the beat's `id`, e.g. `ereoigo-preview.mp3`.
+2. Put it in `assets/audio/`.
+3. In `data/beats.js`, set that beat's `preview: "assets/audio/ereoigo-preview.mp3"`.
+
+A beat with no preview shows a "Preview soon" label and a greyed-out play button. If a listed file is missing or misnamed, the player says "preview didn't load" instead of failing silently.
+
 Keep full-length WAVs, stems, project files and the kit zip out of this repo. It's public. Only short tagged MP3 previews go in `assets/audio/`.
