@@ -137,6 +137,7 @@
     if (current === b.id) { audio.paused ? start() : audio.pause(); return; }
     current = b.id;
     bar.classList.remove("is-error");
+    pSeek.value = 0; pTime.textContent = "0:00 / 0:00"; // don't show the last beat's position while the next one loads
     audio.src = b.preview;
     start();
     pTitle.textContent = b.title;
