@@ -80,7 +80,12 @@
       play.type = "button";
       play.setAttribute("aria-label", "Play preview of " + b.title);
       play.innerHTML = '<span class="icon-play" aria-hidden="true"></span>';
-      if (!b.preview) { play.disabled = true; play.title = "Preview coming soon"; }
+      if (!b.preview) { // no file listed in data/beats.js yet: say so on the card, not only in a hover tooltip
+        play.disabled = true;
+        play.title = "Preview coming soon";
+        play.setAttribute("aria-label", "Preview of " + b.title + " coming soon");
+        li.classList.add("no-preview");
+      }
       play.addEventListener("click", function () { toggle(b); });
       art.appendChild(play);
 
@@ -94,6 +99,7 @@
       meta.appendChild(sub);
       var tg = el("div", "beat-tags");
       (b.tags || []).forEach(function (t) { tg.appendChild(el("span", "tag", t)); });
+      if (!b.preview) tg.appendChild(el("span", "tag tag-soon", "Preview soon"));
       meta.appendChild(tg);
 
       var buy = el("button", "btn primary beat-buy", from != null ? "From $" + from : "Licenses");
@@ -114,11 +120,25 @@
   var pTime = document.getElementById("p-time");
   var pBuy = document.getElementById("p-buy");
 
+  function beatById(id) {
+    for (var i = 0; i < BEATS.length; i++) if (BEATS[i].id === id) return BEATS[i];
+    return null;
+  }
+  function start() {
+    if (audio.error) audio.load(); // retry a preview that failed to load
+    var p = audio.play();
+    if (p && p.catch) p.catch(function (err) {
+      // NotAllowedError = the browser wants one more tap; the play button stays ready.
+      // A missing or broken file is reported by the "error" listener below.
+      if (err && ["NotAllowedError", "AbortError", "NotSupportedError"].indexOf(err.name) === -1 && window.console) console.warn("Preview did not start:", err);
+    });
+  }
   function toggle(b) {
-    if (current === b.id) { audio.paused ? audio.play() : audio.pause(); return; }
+    if (current === b.id) { audio.paused ? start() : audio.pause(); return; }
     current = b.id;
+    bar.classList.remove("is-error");
     audio.src = b.preview;
-    audio.play().catch(function () { /* autoplay blocked or missing file */ });
+    start();
     pTitle.textContent = b.title;
     bar.hidden = false;
     pBuy.onclick = function () { openLicenses(b); };
@@ -132,17 +152,32 @@
       var on = n.dataset.id === current && playing;
       n.classList.toggle("is-playing", on);
       var btn = n.querySelector(".beat-play");
-      if (btn) btn.setAttribute("aria-label", (on ? "Pause " : "Play preview of ") + n.querySelector(".beat-title").textContent);
+      if (btn && !btn.disabled) btn.setAttribute("aria-label", (on ? "Pause " : "Play preview of ") + n.querySelector(".beat-title").textContent);
     });
   }
   audio.addEventListener("play", syncPlaying);
   audio.addEventListener("pause", syncPlaying);
   audio.addEventListener("ended", syncPlaying);
+  audio.addEventListener("playing", function () { bar.classList.remove("is-error"); });
+  audio.addEventListener("error", function () {
+    var b = beatById(current);
+    if (!b) return;
+    // Shown instead of failing silently: usually the file in data/beats.js isn't in assets/audio/ (or the name differs).
+    pTitle.textContent = b.title + ": preview didn't load. Tap play to try again.";
+    bar.classList.add("is-error");
+    syncPlaying();
+    if (window.console) console.warn("Preview failed to load:", b.preview, audio.error);
+  });
   audio.addEventListener("timeupdate", function () {
     if (audio.duration) pSeek.value = (audio.currentTime / audio.duration) * 100;
     pTime.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
   });
-  pBtn.addEventListener("click", function () { if (audio.src) { audio.paused ? audio.play() : audio.pause(); } });
+  pBtn.addEventListener("click", function () {
+    var b = beatById(current);
+    if (!b) return;
+    if (audio.error) { pTitle.textContent = b.title; bar.classList.remove("is-error"); }
+    audio.paused ? start() : audio.pause();
+  });
   pSeek.addEventListener("input", function () { if (audio.duration) audio.currentTime = (pSeek.value / 100) * audio.duration; });
 
   /* ---------- license picker ---------- */
