@@ -359,7 +359,9 @@ dialog::backdrop { background: rgba(5, 2, 12, .72); backdrop-filter: blur(6px); 
 .swatch:hover { transform: scale(1.1); border-color: var(--hot); }
 .swatch[aria-pressed="true"] { border-color: var(--hot); box-shadow: inset 0 0 0 2px rgba(10, 4, 24, .55), 0 0 14px rgba(255, 45, 149, .8); }
 .merch-foot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: auto; padding-top: .8rem; }
-.merch-foot .price { font-weight: 900; font-stretch: 125%; font-size: 1.35rem; white-space: nowrap; }
+.merch-foot .price { font-weight: 900; font-stretch: 125%; font-size: 1.35rem; white-space: nowrap; line-height: 1.05; }
+.merch-foot .price .from { display: block; font-size: .72rem; font-weight: 600; font-stretch: 100%; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card p.merch-cat { flex: 0; }
 .merch-empty { padding: 1rem 0 4rem; max-width: 40rem; }
 .merch-empty h2 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
 .merch-empty p { color: var(--muted); }

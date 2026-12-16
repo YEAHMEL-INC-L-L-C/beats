@@ -38,22 +38,17 @@ A beat with no preview shows a "Preview soon" label and a greyed-out play button
 Keep full-length WAVs, stems, project files and the kit zip out of this repo. It's public. Only short tagged MP3 previews go in `assets/audio/`.
 
 ## Merch (Printful)
-`merch.html` shows every product in your Printful store: names, mockup photos for each color, sizes and prices. Nothing gets downloaded by hand. `tools/printful_merch.py` pulls it all and the **Merch sync** workflow runs it every morning.
+`merch.html` shows every product in your Printful Quick Store ([yeahmel.printful.me](https://yeahmel.printful.me/)): names, mockup photos for each color, sizes and prices. Each Buy button opens that product in the Quick Store, where Printful takes the payment, prints, ships and pays you your profit (US only). Nothing gets downloaded by hand: `tools/printful_merch.py` reads the public Quick Store page and the **Merch sync** workflow runs it every morning, so no token is needed.
 
-**One-time setup**
-1. Printful → Stores → Quick Stores: make the store your products sell from (Printful takes the payment, prints, ships and pays you your profit). Billing → Quick Stores payments → Set up payouts.
-2. Paste the Quick Store link into `merchStoreUrl` in `assets/js/config.js`. That also shows the MERCH links in the menus.
-3. [developers.printful.com](https://developers.printful.com/) → Tokens → create a private token for your store with **View store products**, **View all stores** and **Manage store products**.
-4. This repo → Settings → Secrets and variables → Actions → New repository secret: name `PRINTFUL_TOKEN`, paste the token. Never put the token in a file.
-5. Actions → **Merch sync** → Run workflow. About a minute later the page is updated.
-
-**After that**
-- Add, edit or hide (ignore) a product in Printful. The next morning's run picks it up, or run **Merch sync** yourself.
-- Give one product its own Buy link in `data/merch-links.json`. Every other product's Buy goes to `merchStoreUrl`.
-- More than one Printful store? Set the repo variable `PRINTFUL_STORE_ID` to the one to show.
+**Day to day**
+- Add, edit, re-price or remove a product in the Quick Store. The next morning's run picks it up, or run **Merch sync** yourself (Actions → Merch sync → Run workflow).
+- Leave a product off the site without touching Printful: add its id, name or slug to `hide` in `data/merch-links.json` (the duplicate "warmin up!" hoodie is hidden that way).
+- Point one product's Buy button somewhere else with `products` in `data/merch-links.json`.
+- Clearing `merchStoreUrl` in `assets/js/config.js` hides the MERCH links again.
+- Selling from a different Printful store type instead (Shopify, Wix and so on): set `merchStoreUrl` to that store's link and add a Printful private token with **View store products** and **View all stores** as the repo secret `PRINTFUL_TOKEN` (Settings → Secrets and variables → Actions). Never put the token in a file. More than one store? Set the repo variable `PRINTFUL_STORE_ID`.
 
 **Prices that keep a profit**
 ```
 python3 tools/printful_merch.py prices --report ~/merch-costs.csv
 ```
-Suggests a price for every size and color from Printful's own catalog costs: at least 40% profit and at least $10 per item after card fees (2.9% + $0.30), rounded up to the dollar, with $1 extra cost assumed for safety. It writes `data/merch-prices.json` and nothing else. The cost and profit table goes to the file you name, outside this public repo. Change the rule with `--margin`, `--min-profit` and `--step`. To put those prices into Printful, commit `data/merch-prices.json`, then run **Merch sync** with **Set prices in Printful** ticked.
+Suggests a price for every size and color from Printful's own catalog costs: at least 40% profit and at least $10 per item after card fees (2.9% + $0.30), rounded up to the dollar, with $1 extra cost assumed for safety. It writes `data/merch-prices.json` and nothing else. The cost and profit table goes to the file you name, outside this public repo. Change the rule with `--margin`, `--min-profit` and `--step`. Quick Store prices are changed in Printful (Stores → your Quick Store → Products → Edit); the next sync shows them here. For a token-connected store, commit `data/merch-prices.json`, then run **Merch sync** with **Set prices in Printful** ticked. With Quick Store data the estimate assumes one print area, so a back or sleeve print costs a few dollars more than shown.

@@ -2,8 +2,11 @@
 """
 Printful -> merch.html, without downloading anything by hand.
 
-  sync          Pull every product in your Printful store (names, mockups, colors, sizes,
-                prices) and write data/merch.js + assets/img/merch/. Needs PRINTFUL_TOKEN.
+  sync          Pull every product (names, mockups, colors, sizes, prices) and write
+                data/merch.js + assets/img/merch/. When merchStoreUrl in assets/js/config.js is a
+                Printful Quick Store (*.printful.me), it reads that public store page: no token,
+                and each Buy button opens that product in the Quick Store. Otherwise it reads
+                your store through the Printful API and needs PRINTFUL_TOKEN.
   prices        Suggest retail prices that keep a profit, from Printful's public catalog
                 costs. Reads data/merch.js, writes data/merch-prices.json (prices only) and
                 prints a private cost/profit table. No token needed.
@@ -13,7 +16,8 @@ Printful -> merch.html, without downloading anything by hand.
 Same commands on Ubuntu and macOS (Python 3.9+, standard library only; Pillow is optional
 and only used to shrink mockups to WebP):
 
-  PRINTFUL_TOKEN=... python3 tools/printful_merch.py sync
+  python3 tools/printful_merch.py sync                 # Quick Store, no token
+  PRINTFUL_TOKEN=... python3 tools/printful_merch.py sync --source api
   python3 tools/printful_merch.py prices --report /path/outside/repo/merch-costs.csv
   PRINTFUL_TOKEN=... python3 tools/printful_merch.py apply-prices --yes
 
@@ -23,6 +27,7 @@ shows anyway.
 import argparse
 import csv
 import hashlib
+import html as htmlmod
 import io
 import json
 import math
@@ -41,6 +46,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MERCH_JS = os.path.join(ROOT, "data", "merch.js")
 LINKS_JSON = os.path.join(ROOT, "data", "merch-links.json")
 PRICES_JSON = os.path.join(ROOT, "data", "merch-prices.json")
+CONFIG_JS = os.path.join(ROOT, "assets", "js", "config.js")
 IMG_DIR = os.path.join(ROOT, "assets", "img", "merch")
 IMG_WEB = "assets/img/merch/"
 
@@ -221,6 +227,129 @@ def save_image(url, base, download=True):
     return IMG_WEB + name
 
 
+# ---------------------------------------------------------------- quick store (public, no token)
+QS_HOST = re.compile(r"^https://[a-z0-9-]+\.printful\.me/?", re.I)
+
+
+def config_store_url():
+    """merchStoreUrl from assets/js/config.js, or ''."""
+    if not os.path.exists(CONFIG_JS):
+        return ""
+    m = re.search(r"merchStoreUrl\s*:\s*[\"']([^\"']*)[\"']", open(CONFIG_JS, encoding="utf-8").read())
+    return m.group(1).strip() if m else ""
+
+
+def quick_store_base(url):
+    m = QS_HOST.match(url or "")
+    return m.group(0).rstrip("/") if m else ""
+
+
+def qs_page(url):
+    """A Quick Store page's data: it ships its props as JSON in <div id="app" data-page="...">."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                page = r.read().decode("utf-8", errors="replace")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                raise Stop(f"{url} isn't there (404). Is the Quick Store link in config.js right?")
+            if attempt == 3 or e.code < 500 and e.code != 429:
+                raise Stop(f"The Quick Store page {url} answered {e.code}.")
+        except urllib.error.URLError as e:
+            if attempt == 3:
+                raise Stop(f"Could not reach the Quick Store ({e.reason}).")
+        time.sleep(5 * (attempt + 1))
+    m = re.search(r'<div[^>]*\bid="app"[^>]*\bdata-page="([^"]*)"', page)
+    if not m:
+        raise Stop(f"{url} doesn't look like a Printful Quick Store page any more. "
+                   "Printful may have changed it; use --source api with a token instead.")
+    return json.loads(htmlmod.unescape(m.group(1)))
+
+
+def match_catalog_variant(cat, color, size):
+    def norm(x):
+        return re.sub(r"\s+", " ", (x or "").strip().lower())
+    for cv in cat.get("variants") or []:
+        if norm(cv.get("color")) == norm(color) and norm(cv.get("size")) == norm(size):
+            return cv
+    if norm(size) in ("one size", ""):
+        for cv in cat.get("variants") or []:
+            if norm(cv.get("color")) == norm(color):
+                return cv
+    return None
+
+
+def quick_store_products(base, args, per_product, keep_imgs):
+    home = qs_page(base + "/")
+    props = home.get("props") or {}
+    store = (props.get("storeData") or {}).get("storeName") or ""
+    if (props.get("storeData") or {}).get("isStoreEnabled") is False:
+        raise Stop("The Quick Store is switched off in Printful, so there's nothing to sell yet.")
+    listed = props.get("products") or []
+    print(f"Found {len(listed)} products in the Quick Store {store!r}.")
+    products = []
+    for item in listed:
+        slug = item.get("slug") or slugify(item.get("name") or "")
+        time.sleep(0.5)  # be gentle with Printful's servers
+        detail = (qs_page(f"{base}/product/{slug}").get("props") or {}).get("product") or {}
+        pvs = [v for v in detail.get("productVariants") or [] if v.get("isInStock")]
+        if not pvs:
+            print(f"  skip {item.get('name')!r}: nothing in stock right now")
+            continue
+        cat_id = detail.get("printfulProductId") or item.get("printfulProductId")
+        cat = catalog_product(cat_id) if cat_id else {"product": {}, "variants": []}
+        cprod = cat.get("product") or {}
+        colors, sizes, variants, prices = [], [], [], []
+        for v in pvs:
+            color = (v.get("color") or "").strip()
+            size = (v.get("size") or "").strip()
+            price = float(v.get("price") or 0)
+            if price > 0:
+                prices.append(price)
+            if size and size not in sizes:
+                sizes.append(size)
+            if not any(c["name"] == color for c in colors):
+                mock = next((m.get("url") for m in v.get("mockups") or [] if m.get("url")), "") or item.get("imageUrl")
+                img = save_image(mock, f"{slugify(slug)}-{slugify(color or 'main')}", not args.no_download)
+                if img.startswith(IMG_WEB):
+                    keep_imgs.add(img[len(IMG_WEB):])
+                colors.append({"name": color, "hex": v.get("colorCode") or "", "image": img})
+            cv = match_catalog_variant(cat, color, size)
+            variants.append({
+                "id": v["id"],
+                "catalogVariantId": cv["id"] if cv else None,
+                "color": color,
+                "size": size,
+                "price": f"{price:.2f}",
+                "placements": [],
+            })
+        sizes.sort(key=size_key)
+        name = (detail.get("name") or item.get("name") or "").strip()
+        pid = detail.get("id") or item.get("id")
+        buy = (per_product.get(str(pid)) or per_product.get(name) or per_product.get(slug)
+               or f"{base}/product/{slug}")
+        products.append({
+            "id": pid,
+            "slug": slugify(slug),
+            "name": name,
+            "category": category_for(cprod),
+            "blank": cprod.get("type_name") or cprod.get("title") or "",
+            "catalogProductId": cat_id,
+            "image": colors[0]["image"] if colors else "",
+            "colors": [c for c in colors if c["name"]],
+            "sizes": sizes,
+            "price": {"min": min(prices) if prices else None, "max": max(prices) if prices else None,
+                      "currency": "USD"},
+            "buyUrl": buy,
+            "variants": variants,
+        })
+        print(f"  {name}: {len(colors)} color(s), {len(sizes)} size(s), "
+              f"{'$%.2f' % min(prices) if prices else 'no price yet'}")
+    return store, products
+
+
 # ---------------------------------------------------------------- sync
 def pick_store(token):
     forced = os.environ.get("PRINTFUL_STORE_ID", "").strip()
@@ -258,14 +387,30 @@ def list_products(token, store_id):
             return out
 
 
-def cmd_sync(args):
+def sync_source(args):
+    """'quickstore' (base url) or 'api'. Auto: the Quick Store in config.js wins, since that's
+    where the Buy buttons go; the API is the fallback for other store types."""
+    base = quick_store_base(args.quick_store or config_store_url())
+    if args.source == "quickstore":
+        if not base:
+            raise Stop("No Quick Store link: set merchStoreUrl in assets/js/config.js to your "
+                       "https://<name>.printful.me/ link, or pass --quick-store.")
+        return "quickstore", base
+    if args.source == "api":
+        return "api", ""
+    if base:
+        return "quickstore", base
+    if os.environ.get("PRINTFUL_TOKEN", "").strip():
+        return "api", ""
+    return None, ""
+
+
+def api_products(args, per_product, keep_imgs):
     token = need_token()
     store_id, store = pick_store(token)
-    links = load_links()
-    per_product = links.get("products") or {}
     summaries = list_products(token, store_id)
     print(f"Found {len(summaries)} products in Printful.")
-    products, used_slugs, keep_imgs = [], set(), set()
+    products, used_slugs = [], set()
     for s in summaries:
         if s.get("is_ignored"):
             continue
@@ -331,7 +476,35 @@ def cmd_sync(args):
         print(f"  {sp['name']}: {len(colors)} color(s), {len(sizes)} size(s), "
               f"{'$%.2f' % min(prices) if prices else 'no price yet'}")
 
-    data = {"source": "printful", "store": store.get("name") or "", "products": products}
+    return store.get("name") or "", products
+
+
+def cmd_sync(args):
+    source, base = sync_source(args)
+    if not source:
+        raise Stop("Nothing to sync from yet: set merchStoreUrl in assets/js/config.js to your "
+                   "Quick Store link, or set PRINTFUL_TOKEN.")
+    links = load_links()
+    per_product = links.get("products") or {}
+    hide = {str(h).strip().lower() for h in links.get("hide") or []}
+    if source == "quickstore":
+        store, products = quick_store_products(base, args, per_product, set())
+    else:
+        store, products = api_products(args, per_product, set())
+    shown = []
+    for p in products:
+        if {str(p["id"]), p["name"].lower(), p["slug"]} & hide:
+            print(f"  hidden on the site (data/merch-links.json): {p['name']} ({p['id']})")
+        else:
+            shown.append(p)
+    products = shown
+    keep_imgs = {img[len(IMG_WEB):] for p in products for img in [p["image"]] + [c["image"] for c in p["colors"]]
+                 if img.startswith(IMG_WEB)}
+    if not products:
+        raise Stop("Found no products to show, so data/merch.js was left as it was.")
+
+    data = {"source": "printful-quick-store" if source == "quickstore" else "printful",
+            "store": store, "products": products}
     old = read_merch_js() or {}
     old_cmp = {k: v for k, v in old.items() if k != "updated"}
     if old_cmp == data:
@@ -381,7 +554,8 @@ def cmd_prices(args):
     for p in data["products"]:
         cat = catalog_product(p["catalogProductId"])
         for v in p["variants"]:
-            cost = estimated_cost(cat, v["catalogVariantId"], v.get("placements") or [], args.buffer)
+            cost = (estimated_cost(cat, v["catalogVariantId"], v.get("placements") or [], args.buffer)
+                    if v.get("catalogVariantId") else None)
             if cost is None:
                 print(f"  can't price {p['name']} {v['color']} {v['size']}: blank not in catalog", file=sys.stderr)
                 continue
@@ -419,10 +593,16 @@ def cmd_prices(args):
 
 
 def cmd_apply(args):
+    data = read_merch_js() or {"products": []}
+    if data.get("source") == "printful-quick-store":
+        raise Stop("These products came from the Quick Store page, whose ids the API doesn't use. "
+                   "Change the prices in Printful: Stores > your Quick Store > Products > Edit. "
+                   "The next sync shows them on the site.")
+    if not os.path.exists(PRICES_JSON):
+        raise Stop("data/merch-prices.json isn't there yet. Run the prices command first.")
+    want = json.load(open(PRICES_JSON, encoding="utf-8"))["prices"]
     token = need_token()
     store_id, _ = pick_store(token)
-    want = json.load(open(PRICES_JSON, encoding="utf-8"))["prices"]
-    data = read_merch_js() or {"products": []}
     changed = 0
     for p in data["products"]:
         detail = request("GET", f"/store/products/{p['id']}", token, store_id)["result"]
@@ -458,7 +638,11 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sync", help="pull products from Printful into data/merch.js")
     s.add_argument("--no-download", action="store_true", help="link to Printful's mockups instead of saving them")
-    s.add_argument("--if-token", action="store_true", help="exit quietly when PRINTFUL_TOKEN isn't set")
+    s.add_argument("--source", choices=["auto", "quickstore", "api"], default="auto",
+                   help="where to read products (default: the Quick Store in config.js, else the API)")
+    s.add_argument("--quick-store", help="Quick Store link, instead of merchStoreUrl in config.js")
+    s.add_argument("--if-ready", "--if-token", action="store_true", dest="if_ready",
+                   help="exit quietly when there's no Quick Store link and no token yet")
     p = sub.add_parser("prices", help="suggest profitable retail prices")
     p.add_argument("--margin", type=float, default=0.40, help="profit as a share of the price (default 0.40)")
     p.add_argument("--min-profit", type=float, default=10.0, help="least profit per item in dollars (default 10)")
@@ -472,8 +656,8 @@ def main():
     args = ap.parse_args()
     try:
         if args.cmd == "sync":
-            if args.if_token and not os.environ.get("PRINTFUL_TOKEN", "").strip():
-                print("PRINTFUL_TOKEN isn't set yet, so there's nothing to sync.")
+            if args.if_ready and not sync_source(args)[0]:
+                print("No Quick Store link and no PRINTFUL_TOKEN yet, so there's nothing to sync.")
                 return 0
             cmd_sync(args)
         elif args.cmd == "prices":

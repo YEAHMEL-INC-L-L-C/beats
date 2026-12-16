@@ -19,7 +19,7 @@ window.SITE = {
   // unless data/merch-links.json gives a product its own link. While this is "", the MERCH
   // links in the menus stay hidden. Products, photos and prices come from Printful by
   // themselves (tools/printful_merch.py, run by the "Merch sync" workflow).
-  merchStoreUrl: "",
+  merchStoreUrl: "https://yeahmel.printful.me/",
   merchShippingNote: "Printed to order and shipped by Printful, usually within 2 to 7 business days. US addresses only for now.",
 
   // Services (optional). If empty, "Book" buttons open an email instead.

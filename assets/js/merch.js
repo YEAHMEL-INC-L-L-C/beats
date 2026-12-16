@@ -112,7 +112,14 @@
     if (sizes) body.appendChild(el("p", "merch-sizes", /^(One size|Size )/.test(sizes) ? sizes : "Sizes " + sizes));
 
     var foot = el("div", "merch-foot");
-    foot.appendChild(el("span", "price", priceText(p)));
+    var price = el("span", "price", "");
+    var pt = priceText(p);
+    if (/^From /.test(pt)) {
+      price.appendChild(el("small", "from", "From"));
+      pt = pt.slice(5);
+    }
+    price.appendChild(document.createTextNode(pt));
+    foot.appendChild(price);
     var url = buyUrl(p);
     var a = el("a", "btn primary small", url ? "Buy" : "Coming soon");
     if (url) {
