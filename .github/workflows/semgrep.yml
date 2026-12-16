@@ -22,5 +22,6 @@ jobs:
     container:
       image: semgrep/semgrep
     steps:
-    - uses: actions/checkout@v6
+    # Pinned to the commit behind the v6 tag (v6.1.0) so the tag can't be repointed under us.
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
     - run: semgrep ci
