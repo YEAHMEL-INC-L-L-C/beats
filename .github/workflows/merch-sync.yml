@@ -13,6 +13,13 @@ on:
         default: false
   schedule:
     - cron: "37 11 * * *"   # daily, 6:37 AM US Eastern
+  push:                     # also right after merch settings change on main
+    branches: [main]
+    paths:
+      - assets/js/config.js
+      - data/merch-links.json
+      - tools/printful_merch.py
+      - .github/workflows/merch-sync.yml
 
 permissions:
   contents: write
