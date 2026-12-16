@@ -99,7 +99,7 @@
 
     /* Page-level ViewContent */
     var page = document.body.getAttribute("data-page");
-    if (page === "cheatcodes" || page === "store") window.track("ViewContent", { content_name: page });
+    if (page === "cheatcodes" || page === "store" || page === "merch") window.track("ViewContent", { content_name: page });
 
     /* Mobile nav */
     var btn = document.querySelector(".nav-toggle"), nav = document.getElementById("site-nav");

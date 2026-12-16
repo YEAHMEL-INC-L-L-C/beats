@@ -1,0 +1,4 @@
+{
+  "_help": "Optional. Give a product its own Buy link (its page in your Printful Quick Store). Key = the product's name exactly as in Printful, or its Printful product id. Products not listed here use merchStoreUrl from assets/js/config.js. The next sync puts these into data/merch.js.",
+  "products": {}
+}
