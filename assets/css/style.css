@@ -401,3 +401,16 @@ body[data-page="store"] .site-footer { padding-bottom: 7.5rem; }
   .js .reveal { opacity: 1; transform: none; }
   .spot { display: none; }
 }
+
+/* CHEATCODES launch mode (cheatcodes.html) */
+.cc-is-soon .cc-live, .cc-is-soon .cc-count { display: none !important; }
+html:not(.cc-is-soon) .cc-soon { display: none !important; }
+.drop-tag { display: inline-block; font-weight: 900; font-stretch: 125%; font-size: clamp(1.6rem, 3.4vw, 2.4rem); letter-spacing: .02em; margin: .4rem 0 0;
+  background: linear-gradient(90deg, #8b3dff, var(--hot)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.waitlist { display: flex; flex-wrap: wrap; gap: .7rem; max-width: 34rem; }
+.waitlist input[type="email"] { flex: 1 1 15rem; min-height: 50px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
+  background: rgba(10, 4, 16, .55); color: inherit; font: inherit; }
+.waitlist input[type="email"]:focus { outline: 2px solid var(--hot); outline-offset: 2px; }
+.waitlist .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.wl-msg { margin-top: .8rem; font-weight: 700; color: var(--hot); }
+.wl-msg.ok { color: #5dff9b; }

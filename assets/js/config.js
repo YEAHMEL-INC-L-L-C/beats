@@ -7,9 +7,13 @@ window.SITE = {
   artist: "YeahMel",
 
   // Where inquiries go, e.g. the business address you check daily
-  contactEmail: "",
+  contactEmail: "hello@yeahmel.com",
 
   // Checkout links (Payhip product pages). Paste the "Buy" link for each product.
+  // "soon": the CHEATCODES page shows the launch list (email sign-up) instead of price and buy buttons.
+  // Switch to "live" once cheatcodesUrl is set and the kit is on sale.
+  cheatcodesStatus: "soon",
+  cheatcodesWaitlistUrl: "https://app.yeahmel.com/api/cheatcodes/join",
   cheatcodesUrl: "",      // CHEATCODES full kit (paid)
   freeSamplerUrl: "",     // CHEATCODES Lite, $0 product (collects the email)
   cheatcodesPrice: "$19", // shown on the page; the real price lives in Payhip
