@@ -24,14 +24,15 @@
   <div class="spot" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html"><img src="assets/img/ss-mark.png" alt="" width="36" height="36">Seeing Sounds</a>
+      <a class="logo" href="index.html"><img src="assets/img/ss-mark.png" alt="" width="36" height="36">YeahMel Beats</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" aria-label="Main">
-        <a href="store.html">BEATS</a>
+        <a href="index.html">BEATS</a>
         <a href="cheatcodes.html" aria-current="page">CHEATCODES</a>
         <a href="merch.html" data-show-if="merchStoreUrl">MERCH</a>
-        <a href="index.html#work">SERVICES</a>
-        <a class="btn primary small" data-href="cheatcodesUrl" data-track="InitiateCheckout" data-item="CHEATCODES" data-fallback-subject="I want CHEATCODES">Get it</a>
+        <a href="https://yeahmel.com/work-with-me">SERVICES</a>
+        <a class="btn primary small cc-live" data-href="cheatcodesUrl" data-track="InitiateCheckout" data-item="CHEATCODES" data-fallback-subject="I want CHEATCODES">Get it</a>
+        <a class="btn primary small cc-soon" href="#waitlist">Get on the list</a>
       </nav>
     </div>
   </header>
@@ -48,11 +49,24 @@
           <p class="eyebrow">Sound kit by YeahMel</p>
           <h1 class="cc-title">CHEATCODES</h1>
           <p class="lede">808s, snares, hi-hats, toms, EFX, loops and samples. The exact sounds behind my beats, ready to drag into FL Studio or any DAW.</p>
+          <div class="cc-live">
           <div class="pricebox"><span class="amount" data-text="cheatcodesPrice">$19</span><span class="note">one-time, instant download</span></div>
           <p class="note" data-text="cheatcodesLaunchNote"></p>
           <div class="cta-row" style="margin-top:1rem">
             <a class="btn primary" data-href="cheatcodesUrl" data-track="InitiateCheckout" data-item="CHEATCODES" data-fallback-subject="I want CHEATCODES">Get CHEATCODES</a>
             <a class="btn ghost" data-href="freeSamplerUrl" data-track="Lead" data-item="CHEATCODES Lite" data-hide-if-empty>Try the free sampler first</a>
+          </div>
+          </div>
+          <div class="cc-soon" id="waitlist">
+            <p class="drop-tag">Dropping soon</p>
+            <p class="note" style="margin:.2rem 0 1rem">Get on the list and you hear about it first, with the launch price before anyone else.</p>
+            <form class="waitlist" method="post" data-action="cheatcodesWaitlistUrl" data-track="Lead" data-item="CHEATCODES waitlist">
+              <label class="sr-only" for="wl-email">Email</label>
+              <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="btn primary" type="submit">Get on the list</button>
+            </form>
+            <p class="wl-msg" role="status" hidden></p>
           </div>
         </div>
       </div>
@@ -66,12 +80,12 @@
         </div>
         <!-- Replace each count with the real number once the kit is exported -->
         <div class="grid-3 reveal">
-          <div class="card"><h3>808s</h3><p>Tuned, labeled by root note, from clean subs to distorted knock.</p><span class="price">XX sounds</span></div>
-          <div class="card"><h3>Snares &amp; claps</h3><p>Crack, body and room. Layer-ready.</p><span class="price">XX sounds</span></div>
-          <div class="card"><h3>Hi-hats</h3><p>Closed, open and textures for rolls that breathe.</p><span class="price">XX sounds</span></div>
-          <div class="card"><h3>Toms</h3><p>Fills and percussion that sit under the 808.</p><span class="price">XX sounds</span></div>
-          <div class="card"><h3>EFX</h3><p>Risers, impacts, reverses and transitions.</p><span class="price">XX sounds</span></div>
-          <div class="card"><h3>Loops &amp; samples</h3><p>Melodic loops with BPM and key in the file name. Royalty-free.</p><span class="price">XX files</span></div>
+          <div class="card"><h3>808s</h3><p>Tuned, labeled by root note, from clean subs to distorted knock.</p><span class="price cc-count">XX sounds</span></div>
+          <div class="card"><h3>Snares &amp; claps</h3><p>Crack, body and room. Layer-ready.</p><span class="price cc-count">XX sounds</span></div>
+          <div class="card"><h3>Hi-hats</h3><p>Closed, open and textures for rolls that breathe.</p><span class="price cc-count">XX sounds</span></div>
+          <div class="card"><h3>Toms</h3><p>Fills and percussion that sit under the 808.</p><span class="price cc-count">XX sounds</span></div>
+          <div class="card"><h3>EFX</h3><p>Risers, impacts, reverses and transitions.</p><span class="price cc-count">XX sounds</span></div>
+          <div class="card"><h3>Loops &amp; samples</h3><p>Melodic loops with BPM and key in the file name. Royalty-free.</p><span class="price cc-count">XX files</span></div>
         </div>
       </div>
     </section>
@@ -99,10 +113,13 @@
       <div class="wrap">
         <div class="capture reveal">
           <div>
-            <h2>Not sure yet?</h2>
-            <p>Grab the free sampler. If the sounds hit, the full kit is waiting.</p>
+            <h2 class="cc-live">Not sure yet?</h2>
+            <p class="cc-live">Grab the free sampler. If the sounds hit, the full kit is waiting.</p>
+            <h2 class="cc-soon">Don't miss the drop</h2>
+            <p class="cc-soon">One email when CHEATCODES goes live. That's it.</p>
           </div>
-          <a class="btn primary" data-href="freeSamplerUrl" data-track="Lead" data-item="CHEATCODES Lite" data-fallback-subject="Send me the free CHEATCODES sampler">Get the free sounds</a>
+          <a class="btn primary cc-live" data-href="freeSamplerUrl" data-track="Lead" data-item="CHEATCODES Lite" data-fallback-subject="Send me the free CHEATCODES sampler">Get the free sounds</a>
+          <a class="btn primary cc-soon" href="#waitlist">Get on the list</a>
         </div>
       </div>
     </section>
@@ -112,8 +129,8 @@
     <div class="wrap">
       <span><span class="ym">YeahMel</span> © <span id="year"></span> Seeing Sounds</span>
       <nav aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="store.html">BEATS</a>
+        <a href="index.html">Beats</a>
+        <a href="index.html">BEATS</a>
         <a href="merch.html" data-show-if="merchStoreUrl">MERCH</a>
         <a href="licenses.html">Licenses</a>
         <a href="https://yeahmel.com" rel="noopener">yeahmel.com</a>
@@ -121,5 +138,18 @@
       </nav>
     </div>
   </footer>
+  <script>
+    /* CHEATCODES launch mode: "soon" shows the launch list, "live" shows price and buy buttons. */
+    (function () {
+      var S = window.SITE || {}, soon = S.cheatcodesStatus !== "live";
+      document.documentElement.classList.toggle("cc-is-soon", soon);
+      var form = document.querySelector("form.waitlist");
+      if (form) form.action = S.cheatcodesWaitlistUrl || "";
+      var msg = document.querySelector(".wl-msg");
+      var r = new URLSearchParams(location.search).get("joined");
+      var text = { "1": "You're on the list. Watch your inbox.", email: "That email didn't look right. Try again?", error: "Something went wrong on our end. Try again in a minute.", unavailable: "The list isn't open yet. Email " + (S.contactEmail || "us") + " and I'll add you." }[r];
+      if (msg && text) { msg.textContent = text; msg.hidden = false; msg.classList.toggle("ok", r === "1"); if (r === "1" && form) form.hidden = true; }
+    })();
+  </script>
 </body>
 </html>
