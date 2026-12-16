@@ -5,3 +5,4 @@
 *.flp
 *.zip
 *.ptx
+__pycache__/

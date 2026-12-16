@@ -1,0 +1,7 @@
+{
+  "_help": "Optional. 'products': give a product its own Buy link. Key = the product's name exactly as in Printful, its Printful product id, or its slug. Quick Store products link to their own page by themselves, so this is rarely needed. 'hide': products to leave off the site (id, name or slug), e.g. a duplicate. The next sync applies both.",
+  "products": {},
+  "hide": [
+    "1341278"
+  ]
+}

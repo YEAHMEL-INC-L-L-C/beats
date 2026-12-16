@@ -1,0 +1,74 @@
+name: Merch sync
+
+# Pulls your products, mockups and prices from Printful into data/merch.js, so merch.html
+# stays current without downloading anything by hand. Runs every morning, or on demand from
+# the Actions tab. With a Quick Store link in assets/js/config.js (merchStoreUrl) it reads
+# that public store page and needs no token. Other store types need the repo secret
+# PRINTFUL_TOKEN (a Printful private token).
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply_prices:
+        description: "First set Printful's retail prices to data/merch-prices.json (API stores; Quick Store prices are changed in Printful)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "37 11 * * *"   # daily, 6:37 AM US Eastern
+  push:                     # also right after merch settings change on main
+    branches: [main]
+    paths:
+      - assets/js/config.js
+      - data/merch-links.json
+      - tools/printful_merch.py
+      - .github/workflows/merch-sync.yml
+
+permissions:
+  contents: write
+  pages: write   # bot pushes don't rebuild Pages on their own, so the last step asks for a build
+
+concurrency:
+  group: merch-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow (shrinks mockups to WebP)
+        run: python -m pip install --disable-pip-version-check "pillow>=11,<14"
+
+      - name: Set prices in Printful
+        if: ${{ inputs.apply_prices }}
+        env:
+          PRINTFUL_TOKEN: ${{ secrets.PRINTFUL_TOKEN }}
+        run: python tools/printful_merch.py apply-prices --yes
+
+      - name: Pull products from Printful
+        env:
+          PRINTFUL_TOKEN: ${{ secrets.PRINTFUL_TOKEN }}
+          PRINTFUL_STORE_ID: ${{ vars.PRINTFUL_STORE_ID }}
+        run: python tools/printful_merch.py sync --if-ready
+
+      - name: Publish changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/merch.js assets/img/merch
+          if git diff --cached --quiet; then
+            echo "Merch is already up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Merch: sync products from Printful"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
+          echo "Pushed and asked GitHub Pages to rebuild beats.yeahmel.com."

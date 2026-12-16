@@ -339,6 +339,48 @@ dialog::backdrop { background: rgba(5, 2, 12, .72); backdrop-filter: blur(6px); 
 .license-includes li::marker { color: var(--hot); }
 .license .btn { justify-self: start; }
 
+/* ---------- merch (data from Printful via tools/printful_merch.py) ---------- */
+.merch-head .eyebrow { margin-bottom: .2rem; }
+#m-cats .chip { text-transform: none; }
+.merch-grid { list-style: none; margin: 0; padding: 0 0 2.5rem; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.merch-card { padding: 0; overflow: hidden; gap: 0; }
+.merch-img { position: relative; aspect-ratio: 1; overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 35%, rgba(255, 240, 251, .92), rgba(232, 214, 246, .88) 60%, rgba(201, 179, 230, .85)); }
+.merch-img::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(28, 8, 56, .18)); }
+.merch-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .6s var(--ease); }
+.merch-card:hover .merch-img img { transform: scale(1.045); }
+.merch-body { display: flex; flex-direction: column; gap: .3rem; padding: 1.1rem 1.2rem 1.25rem; flex: 1; }
+.merch-cat { margin: 0; color: var(--hot); font-family: var(--serif); font-style: italic; font-size: 1.02rem; line-height: 1.2; }
+.merch-name { margin: 0; font-size: 1.12rem; font-weight: 850; font-stretch: 112%; line-height: 1.2; }
+.card p.merch-color, .card p.merch-sizes { margin: 0; flex: 0; font-size: .9rem; color: var(--muted); }
+.swatches { display: flex; flex-wrap: wrap; gap: .45rem; margin: .35rem 0 .1rem; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; padding: 0; background: var(--sw, #888);
+  border: 2px solid rgba(255, 240, 251, .25); box-shadow: inset 0 0 0 2px rgba(10, 4, 24, .55); transition: transform .2s var(--ease), border-color .2s; }
+.swatch:hover { transform: scale(1.1); border-color: var(--hot); }
+.swatch[aria-pressed="true"] { border-color: var(--hot); box-shadow: inset 0 0 0 2px rgba(10, 4, 24, .55), 0 0 14px rgba(255, 45, 149, .8); }
+.merch-foot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: auto; padding-top: .8rem; }
+.merch-foot .price { font-weight: 900; font-stretch: 125%; font-size: 1.35rem; white-space: nowrap; line-height: 1.05; }
+.merch-foot .price .from { display: block; font-size: .72rem; font-weight: 600; font-stretch: 100%; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card p.merch-cat { flex: 0; }
+.merch-empty { padding: 1rem 0 4rem; max-width: 40rem; }
+.merch-empty h2 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
+.merch-empty p { color: var(--muted); }
+.merch-note { padding-bottom: 4rem; max-width: 46rem; }
+/* two across on phones, so 17 products aren't one endless scroll */
+@media (max-width: 560px) {
+  .merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .merch-card { border-radius: 16px; }
+  .merch-body { padding: .75rem .8rem .9rem; gap: .2rem; }
+  .merch-cat { font-size: .9rem; }
+  .merch-name { font-size: .95rem; font-stretch: 100%; }
+  .swatches { gap: .35rem; }
+  .swatch { width: 24px; height: 24px; }
+  .card p.merch-color, .card p.merch-sizes { font-size: .8rem; }
+  .merch-foot { flex-direction: column; align-items: stretch; gap: .5rem; padding-top: .6rem; }
+  .merch-foot .price { font-size: 1.15rem; }
+  .merch-foot .btn { width: 100%; }
+}
+
 /* ---------- footer ---------- */
 .site-footer { position: relative; padding: 3rem 0 3.25rem; color: var(--faint); font-size: .95rem; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, rgba(252, 1, 17, .06)); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
